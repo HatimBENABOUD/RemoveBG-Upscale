@@ -28,18 +28,17 @@ class ImageProcessor:
         Returns:
             Upscaled PIL Image
         """
-        # Convert PIL to numpy array
+        
         img_array = np.array(image)
         
-        # Use cv2 for high-quality upscaling
-        # INTER_LANCZOS4 provides high-quality upscaling
+        
         upscaled = cv2.resize(
             img_array,
             target_size,
             interpolation=cv2.INTER_LANCZOS4
         )
         
-        # Convert back to PIL
+        
         return Image.fromarray(upscaled)
     
     def remove_background(self, image):
